@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radioatividade na Água Mineral – FAQ Interativo & Consumo Consciente</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette Mineral Dark Mode */
+            --bg-gradient: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            --card-bg: rgba(28, 37, 65, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f4f6fc;
+            --text-secondary: #a5b1c2;
+            
+            /* Color Accents */
+            --primary: #00e5ff;
+            --primary-hover: #00b8d4;
+            --secondary: #81c784;
+            --accent-glow: #ffd700;
+            --accent-glow-bg: rgba(255, 215, 0, 0.15);
+            --danger: #ff5252;
+            --danger-bg: rgba(255, 82, 82, 0.15);
+            --success: #66bb6a;
+            --success-bg: rgba(102, 187, 106, 0.15);
+            --info: #29b6f6;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 16px;
+        }
+
+        [data-theme="light"] {
+            /* Palette Mineral Light Mode */
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(0, 0, 0, 0.06);
+            --text-main: #102a43;
+            --text-secondary: #486581;
+            
+            --primary: #0088cc;
+            --primary-hover: #006699;
+            --secondary: #388e3c;
+            --accent-glow: #e6b800;
+            --accent-glow-bg: rgba(230, 184, 0, 0.12);
+            --danger: #d32f2f;
+            --danger-bg: rgba(211, 47, 47, 0.1);
+            --success: #2e7d32;
+            --success-bg: rgba(46, 125, 50, 0.1);
+            --info: #0288d1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Premium Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .header-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: var(--primary);
+            color: #0b132b;
+            padding: 8px 14px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--text-main) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        /* Controls: Theme Switcher */
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        /* Main Hero Card */
+        .hero-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            background: var(--accent-glow-bg);
+            color: var(--accent-glow);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.25;
+        }
+
+        .hero-section p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tab Navigation system */
+        .tabs-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(0, 229, 255, 0.4);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #0b132b;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+        }
+
+        /* Tab Content display logic */
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Eixos / Framework Info cards */
+        .eixos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .eixo-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .eixo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .eixo-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .eixo-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+        }
+
+        .eixo-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Interactive FAQ Grid */
+        .faq-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-header {
+            padding: 1.25rem 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-header:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .faq-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-badge {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .faq-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .faq-icon-arrow {
+            width: 20px;
+            height: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-item.open .faq-icon-arrow {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-item.open {
+            border-color: rgba(0, 229, 255, 0.3);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+            padding: 0 1.8rem;
+            background: rgba(0, 0, 0, 0.08);
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.open .faq-content {
+            max-height: 2000px;
+            padding: 1.5rem 1.8rem;
+            border-top: 1px solid var(--card-border);
+            transition: max-height 0.4s ease-in;
+        }
+
+        .faq-content p {
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .faq-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .faq-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-content strong {
+            color: var(--primary);
+        }
+
+        /* Decay Chain Interactive Diagram */
+        .decay-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .decay-intro {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .decay-intro p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0.5rem auto 0;
+            font-size: 0.9rem;
+        }
+
+        .decay-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+        }
+
+        @media (max-width: 820px) {
+            .decay-flow {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .decay-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        .decay-node {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .decay-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .decay-node.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+        }
+
+        .node-role {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .decay-node[data-node="avó"] .node-role { color: #f48fb1; }
+        .decay-node[data-node="pai"] .node-role { color: #90caf9; }
+        .decay-node[data-node="filho"] .node-role { color: #a5d6a7; }
+        .decay-node[data-node="netos"] .node-role { color: #ef9a9a; }
+
+        .node-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .node-state {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .decay-arrow {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            user-select: none;
+        }
+
+        .decay-node-details {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            min-height: 100px;
+            border: 1px dashed var(--card-border);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .decay-node-details h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .decay-node-details p {
+            font-size: 0.92rem;
+        }
+
+        /* Simulator Styles */
+        .simulator-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 800px) {
+            .simulator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sim-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .sim-card h3 {
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+
+        .input-unit {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--card-border);
+            border-left: none;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            border-radius: 8px 0 0 8px;
+        }
+
+        .input-group select {
+            border-radius: 8px;
+        }
+
+        .segmented-control {
+            display: flex;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--card-border);
+        }
+
+        .segmented-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: inherit;
+        }
+
+        .segmented-btn.active {
+            background: var(--primary);
+            color: #0b132b;
+        }
+
+        /* Simulator Outputs */
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .metric-badge-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .metric-box {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .metric-box label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .metric-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .metric-box.danger-outline {
+            border-color: rgba(255, 82, 82, 0.3);
+        }
+
+        .metric-box.success-outline {
+            border-color: rgba(102, 187, 106, 0.3);
+        }
+
+        .status-alert {
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid transparent;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .status-alert h4 {
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .status-alert p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .status-alert.alert-normal {
+            background: var(--success-bg);
+            border-color: rgba(102, 187, 106, 0.3);
+            color: #81c784;
+        }
+        [data-theme="light"] .status-alert.alert-normal { color: #1b5e20; }
+
+        .status-alert.alert-warning {
+            background: var(--accent-glow-bg);
+            border-color: rgba(255, 215, 0, 0.3);
+            color: #ffe082;
+        }
+        [data-theme="light"] .status-alert.alert-warning { color: #b58900; }
+
+        .status-alert.alert-danger {
+            background: var(--danger-bg);
+            border-color: rgba(255, 82, 82, 0.3);
+            color: #ff8a80;
+        }
+        [data-theme="light"] .status-alert.alert-danger { color: #b71c1c; }
+
+        .alert-explanation {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .alert-explanation h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .alert-explanation p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Label Interactive Guide Visualizer */
+        .label-interactive-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .label-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 800px) {
+            .label-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .bottle-label-mockup {
+            background: #ffffff;
+            color: #1a1a1a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            font-family: 'Times New Roman', Times, serif;
+            position: relative;
+            border: 8px double #4a5568;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .label-header {
+            text-align: center;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .label-header h3 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .label-header span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .label-body {
+            font-size: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 229, 255, 0.4);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0b132b;
+            animation: pulse-glow 2s infinite;
+            transition: var(--transition-smooth);
+            z-index: 10;
+        }
+
+        .hotspot:hover {
+            background: var(--primary);
+            transform: scale(1.15);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .hotspot.active {
+            background: var(--accent-glow);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(0, 229, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+        }
+
+        /* Hotspot coordinates on label mockup */
+        #h-title { top: 26%; left: 88%; }
+        #h-chem { top: 56%; left: 88%; }
+        #h-mache { top: 73%; left: 88%; }
+        #h-date { top: 86%; left: 88%; }
+
+        .label-details-pane {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .label-details-pane h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        .label-details-pane p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .label-details-pane .badge {
+            background: var(--accent-glow-bg);
+            color: var(--accent-glow);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            align-self: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--card-border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Highlight Styling */
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .scientific-card {
+            background: var(--accent-glow-bg);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="header-title-wrapper">
+                <div class="logo-badge">PE</div>
+                <div>
+                    <h1>Consumo Consciente e Radioatividade</h1>
+                    <p>Produto Educacional – FAQ Interativo sobre Água Mineral Natural</p>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+                <span>🌙</span> Modo Escuro
+            </button>
+        </header>
+
+        <!-- Hero Card -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">Alfabetização Científica</div>
+                <h2>O que há por trás dos rótulos?</h2>
+                <p>Muitas águas minerais no Brasil carregam a classificação <strong>"Radioativa na Fonte"</strong>. Este portal interativo traduz os dados técnicos de radioproteção em informações simples e pedagógicas. Saiba de onde vem essa radioatividade, entenda as unidades de medida antigas e calcule o perfil de segurança para o consumo de sua família.</p>
+                <p style="font-size: 0.85rem; opacity: 0.8;"><em>*Desenvolvido com base no estudo científico do artigo <strong>Scopel et al. (2026)</strong>.</em></p>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab('eixos')">🧬 Os 4 Eixos</button>
+            <button class="tab-btn" onclick="switchTab('faq')">❓ FAQ Interativo</button>
+            <button class="tab-btn" onclick="switchTab('decay')">⚛️ Árvore de Decaimento</button>
+            <button class="tab-btn" onclick="switchTab('simulator')">🧮 Calculadora de Risco</button>
+            <button class="tab-btn" onclick="switchTab('label')">🏷️ Como ler o Rótulo</button>
+        </div>
+
+        <!-- Tab 1: Eixos -->
+        <div id="eixos" class="tab-pane active">
+            <div style="margin-bottom: 2rem;">
+                <h2 style="margin-bottom: 0.5rem;">Os Quatro Eixos do Letramento Científico</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Este produto educacional é estruturado a partir de quatro teorias e diretrizes pedagógicas fundamentais para mitigar a desinformação sem causar pânico.</p>
+            </div>
+            
+            <div class="eixos-grid">
+                <div class="eixo-card">
+                    <span class="eixo-icon">🏛️</span>
+                    <h3>Pedagogia Histórico-Crítica</h3>
+                    <p>Propõe a autonomia do consumidor (Saviani). Ensina a ler os rótulos além do apelo comercial das marcas, desvelando o histórico desatualizado das leis do país.</p>
+                </div>
+                <div class="eixo-card">
+                    <span class="eixo-icon">❤️</span>
+                    <h3>Modelo SPIKES</h3>
+                    <p>Uma abordagem empática para comunicação de más notícias ou riscos na saúde. Transforma a apreensão natural com a palavra "radioativa" em entendimento lógico e prático.</p>
+                </div>
+                <div class="eixo-card">
+                    <span class="eixo-icon">📱</span>
+                    <h3>Design Instrucional</h3>
+                    <p>Processo de tradução visual que organiza informações em categorias fáceis, usando analogias do cotidiano e eliminando termos técnicos vazios.</p>
+                </div>
+                <div class="eixo-card">
+                    <span class="eixo-icon">🧪</span>
+                    <h3>Química Cidadã</h3>
+                    <p>Aproxima conceitos abstratos de física nuclear (como decaimento e emissão alfa) de hábitos práticos de consumo e impacto biológico real no organismo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: FAQ Interativo -->
+        <div id="faq" class="tab-pane">
+            <div style="margin-bottom: 2rem;">
+                <h2>Perguntas Frequentes (FAQ)</h2>
+                <p style="color: var(--text-secondary);">Clique nas perguntas abaixo para abrir as respostas e conferir a explicação didática.</p>
+            </div>
+
+            <div class="faq-grid">
+                
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <div class="faq-title-wrapper">
+                            <span class="faq-badge">Geologia</span>
+                            <h3>1. Como a água fica radioativa? Alguém colocou algo artificial nela?</h3>
+                        </div>
+                        <span class="faq-icon-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p><strong>Não, absolutamente ninguém adicionou nada.</strong> Esse é um fenômeno totalmente natural determinado pelas características geográficas e rochosas de onde a água é extraída.</p>
+                        <p>Quando a água da chuva penetra no solo e viaja profundamente por aquíferos compostos de rochas graníticas, ela entra em contato direto com minerais naturais que contêm traços de urânio e tório estáveis. Nesse processo de lenta fricção subterrânea (chamado percolação), a água "lava" a rocha e dissolve pequeninas quantidades dos radionuclídeos resultantes desse decaimento. É por isso que ela já brota na fonte com características radioativas.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <div class="faq-title-wrapper">
+                            <span class="faq-badge">Química</span>
+                            <h3>2. O que são Urânio, Rádio e Radônio? Como eles interagem?</h3>
+                        </div>
+                        <span class="faq-icon-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Eles pertencem a uma mesma **"família química"** e se originam sequencialmente por decaimento radioativo natural. Para entender sem complicação, use a analogia de uma árvore genealógica:</p>
+                        <ul>
+                            <li><strong>O Avô (Urânio-238):</strong> Fica imóvel nas rochas profundas. Seu decaimento é tão lento que leva bilhões de anos.</li>
+                            <li><strong>O Pai (Rádio-226 e Rádio-228):</strong> Criado quando o Urânio decai. É altamente solúvel e se desprende da rocha, misturando-se à água subterrânea. É ele quem permanece dissolvido no produto engarrafado.</li>
+                            <li><strong>O Filho (Radônio-222):</strong> Formado pelo decaimento do Rádio. É um gás invisível e volátil que tenta escapar para a atmosfera assim que abrimos o recipiente.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <div class="faq-title-wrapper">
+                            <span class="faq-badge">Legislação</span>
+                            <h3>3. O que significa a indicação "Mache" impressa no rótulo?</h3>
+                        </div>
+                        <span class="faq-icon-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>A indicação da radioatividade na escala <strong>Mache</strong> é uma exigência do antigo Código de Águas Minerais do Brasil (de <strong>1945</strong>!). Cientificamente, é um anacronismo equivalente a medir distâncias em "léguas" ou pagar contas em "réis".</p>
+                        <p>A escala internacional atual de medição é o <strong>Becquerel (Bq)</strong>, que mensura quantas desintegrações radioativas ocorrem por segundo. A conversão padrão é: <span class="highlight">1 Mache = 13,46 Bq/L</span>.</p>
+                        <p>O maior problema do Mache é que ele mede apenas a emanação do gás Radônio na fonte, ocultando os outros elementos ativos perigosos (como Rádio e Urânio) que o consumidor engole de fato.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <div class="faq-title-wrapper">
+                            <span class="faq-badge">Saúde</span>
+                            <h3>4. A radiação se acumula no corpo humano? Quais os riscos reais?</h3>
+                        </div>
+                        <span class="faq-icon-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>O risco biológico crônico existe, mas não decorre de toxicidade aguda. Depende diretamente do consumo contínuo e repetitivo de marcas com alto teor radioativo por muitos anos. Os mecanismos de ação variam:</p>
+                        <ul>
+                            <li><strong>Nos Ossos (Rádio):</strong> O Rádio pertence à mesma família química do Cálcio. Por essa semelhança, <strong>o corpo humano o confunde com Cálcio</strong> e o fixa permanentemente no tecido ósseo e dentes. A exposição localizada crônica nas estruturas ósseas pode elevar o risco de câncer ósseo tardio.</li>
+                            <li><strong>No Estômago (Radônio):</strong> Ao bebermos água com gás Radônio dissolvido, ela permanece algum tempo no trato estomacal. Os descendentes do radônio decaem rapidamente lá dentro (têm meias-vidas de poucos minutos), gerando uma radiação localizada direta na mucosa gástrica.</li>
+                            <li><strong>Variação das Fontes:</strong> Os níveis declarados no rótulo são estáticos. Mas a radioatividade na fonte flutua sazonalmente dependendo da vazão e do regime pluvial da região.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <div class="faq-title-wrapper">
+                            <span class="faq-badge">Grupos de Risco</span>
+                            <h3>5. Águas minerais radioativas podem ser dadas a bebês?</h3>
+                        </div>
+                        <span class="faq-icon-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p><strong>A orientação de saúde pública é de não utilizar.</strong> Lactentes e crianças pequenas possuem fisiologia e dinâmicas celulares muito mais vulneráveis do que adultos:</p>
+                        <ul>
+                            <li><strong>Sensibilidade Biológica:</strong> A divisão celular de um organismo em crescimento rápido é muito mais propensa a mutações ou danos induzidos por radiação.</li>
+                            <li><strong>Absorção Óssea Máxima:</strong> Como os ossos dos bebês absorvem cálcio ativamente para crescer, eles também captam o Rádio ingerido com altíssima eficiência.</li>
+                            <li><strong>Fórmulas Infantis:</strong> Autoridades de segurança alimentar (como EFSA europeia e a OMS) desaconselham preparar mamadeiras rotineiramente com águas classificadas como radioativas. Prefira água tratada de torneira (filtrada e fervida) ou fontes não radioativas.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <div class="faq-title-wrapper">
+                            <span class="faq-badge">Consumo Consciente</span>
+                            <h3>6. Como posso me proteger e consumir de forma consciente?</h3>
+                        </div>
+                        <span class="faq-icon-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>O melhor caminho contra a desinformação é a atitude consciente e sem alarmismo:</p>
+                        <p>1. <strong>Alterne as Marcas:</strong> Evite consumir a mesma marca de água de classificação radioativa por longos períodos. A alternância é a maior barreira contra a bioacumulação.</p>
+                        <p>2. <strong>Olhe a Composição Química:</strong> No verso da garrafa, busque no quadro químico a declaração de rádio ou radônio, em vez de focar apenas no apelo comercial frontal.</p>
+                        <p>3. <strong>Filtre a Água Pública para Lactentes:</strong> A água de rede pública passa por rígidos controles federais de potabilidade radiológica, sendo mais segura para o uso constante em bebês e gestantes do que águas minerais "in natura" com teores elevados de rádio.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Tab 3: Decay Chain interactive -->
+        <div id="decay" class="tab-pane">
+            <div class="decay-container">
+                <div class="decay-intro">
+                    <h2>Árvore Genealógica de Decaimento Radioativo</h2>
+                    <p>O Urânio natural passa por um processo físico de transformação constante. Clique em cada membro da família abaixo para descobrir seu comportamento e como ele afeta sua saúde.</p>
+                </div>
+
+                <div class="decay-flow">
+                    <div class="decay-node active" data-node="avó" onclick="selectDecayNode('avó')">
+                        <div class="node-role">O Avô</div>
+                        <div class="node-name">Urânio-238</div>
+                        <div class="node-state">Sólido / Rocha</div>
+                    </div>
+                    
+                    <div class="decay-arrow">➔</div>
+
+                    <div class="decay-node" data-node="pai" onclick="selectDecayNode('pai')">
+                        <div class="node-role">O Pai</div>
+                        <div class="node-name">Rádio-226 / 228</div>
+                        <div class="node-state">Solúvel / Água</div>
+                    </div>
+
+                    <div class="decay-arrow">➔</div>
+
+                    <div class="decay-node" data-node="filho" onclick="selectDecayNode('filho')">
+                        <div class="node-role">O Filho</div>
+                        <div class="node-name">Radônio-222</div>
+                        <div class="node-state">Gás Volátil</div>
+                    </div>
+
+                    <div class="decay-arrow">➔</div>
+
+                    <div class="decay-node" data-node="netos" onclick="selectDecayNode('netos')">
+                        <div class="node-role">Os Netos</div>
+                        <div class="node-name">Polônio-218 / 214</div>
+                        <div class="node-state">Partículas Alfa</div>
+                    </div>
+                </div>
+
+                <div class="decay-node-details" id="decayDetails">
+                    <h4 id="decayDetailsTitle">O Avô: Urânio-238</h4>
+                    <p id="decayDetailsText">O Urânio é o elemento primordial fixado na estrutura sólida das rochas ígneas profundas (como granito) há bilhões de anos. Ele decai muito lentamente e não é absorvido diretamente pela água em grandes quantidades. No entanto, sua presença na rocha profunda é o motor de toda a radioatividade natural que se formará depois.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Simulator -->
+        <div id="simulator" class="tab-pane">
+            <div class="simulator-layout">
+                
+                <!-- Input Panel -->
+                <div class="sim-card">
+                    <h3>Simulador de Consumo Consciente</h3>
+                    
+                    <div class="form-group">
+                        <label>Perfil do Consumidor</label>
+                        <div class="segmented-control">
+                            <button class="segmented-btn active" id="btnAdult" onclick="setProfile('adult')">Adulto (~70kg)</button>
+                            <button class="segmented-btn" id="btnBaby" onclick="setProfile('baby')">Lactente / Bebê</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brandSelect">Selecionar Marca (Dados do Estudo Empírico N=31)</label>
+                        <div class="input-group">
+                            <select id="brandSelect" onchange="loadPresetBrand()">
+                                <option value="custom">-- Digitar valores personalizados --</option>
+                                <option value="safe">Marca A (2,01 Mache - Não Radioativa)</option>
+                                <option value="low">Marca E (6,38 Mache - Fracamente Radioativa)</option>
+                                <option value="med">Marca K (10,18 Mache - Radioativa)</option>
+                                <option value="high">Marca T (34,70 Mache - Fortemente Radioativa)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputMache">Concentração de Radioatividade Declarada</label>
+                        <div class="input-group">
+                            <input type="number" id="inputMache" value="5.0" step="0.1" min="0" oninput="calculateRisk()">
+                            <span class="input-unit">Mache</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputVolume">Consumo Diário Estimado</label>
+                        <div class="input-group">
+                            <input type="number" id="inputVolume" value="2.0" step="0.1" min="0" oninput="calculateRisk()">
+                            <span class="input-unit">Litros/dia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="sim-card results-panel">
+                    <h3>Parecer Científico de Exposição</h3>
+                    
+                    <div class="metric-badge-container">
+                        <div class="metric-box" id="metricBqBox">
+                            <label>Atividade Convertida</label>
+                            <div class="metric-val" id="valBq">67.3 Bq/L</div>
+                        </div>
+                        <div class="metric-box" id="metricClassBox">
+                            <label>Classificação (Lei 1945)</label>
+                            <div class="metric-val" id="valClass" style="font-size: 1.05rem; padding-top: 5px;">Fracamente Rad.</div>
+                        </div>
+                    </div>
+
+                    <div class="status-alert alert-normal" id="statusAlert">
+                        <h4 id="alertTitle">Exposição Dentro do Padrão</h4>
+                        <p id="alertDescription">A concentração declarada e o volume inseridos estão em níveis aceitáveis para o consumo diário de adultos. Recomenda-se manter hábitos saudáveis de hidratação.</p>
+                    </div>
+
+                    <div class="alert-explanation">
+                        <h4>Por que isso acontece?</h4>
+                        <p id="alertExplanationText">O consumo desta dose não representa riscos imediatos à saúde. Para adultos, o corpo excreta e expira a maior parte do gás radônio. Contudo, manter uma variedade de marcas no carrinho de compras ajuda a diminuir qualquer exposição residual crônica a longo prazo.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Tab 5: Label Interactive Guide -->
+        <div id="label" class="tab-pane">
+            <div class="label-interactive-container">
+                <div class="decay-intro">
+                    <h2>Guia de Leitura Crítica do Rótulo</h2>
+                    <p>Passe o mouse ou clique nos pontos luminosos piscando (<strong>1</strong> a <strong>4</strong>) no rótulo da garrafa para entender as entrelinhas e desmistificar as informações fornecidas pelas marcas.</p>
+                </div>
+
+                <div class="label-layout">
+                    <!-- Visual Label Mockup -->
+                    <div class="bottle-label-mockup">
+                        <!-- Hotspots -->
+                        <div class="hotspot active" id="h-title" onclick="selectHotspot('title', this)">1</div>
+                        <div class="hotspot" id="h-mache" onclick="selectHotspot('mache', this)">2</div>
+                        <div class="hotspot" id="h-chem" onclick="selectHotspot('chem', this)">3</div>
+                        <div class="hotspot" id="h-date" onclick="selectHotspot('date', this)">4</div>
+
+                        <div class="label-header">
+                            <h3>FONTE DO AQUÍFERO</h3>
+                            <span>Água Mineral Natural</span>
+                        </div>
+                        
+                        <div class="label-body">
+                            <p style="text-align: center; margin-bottom: 0.8rem; font-style: italic; font-size: 0.85rem;">
+                                "Classificada como Água Mineral Radioativa na Fonte"
+                            </p>
+                            
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.65rem; margin-bottom: 0.8rem;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #1a1a1a;">
+                                        <th style="text-align: left; padding: 2px 0;">Composição Química</th>
+                                        <th style="text-align: right; padding: 2px 0;">mg/L</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Bicarbonato</td><td style="text-align: right;">112,40</td></tr>
+                                    <tr><td>Cálcio</td><td style="text-align: right;">14,50</td></tr>
+                                    <tr><td>Rádio-226 / 228 (Dissolvido)</td><td style="text-align: right; font-weight: bold; color: #d32f2f;">Presente</td></tr>
+                                    <tr><td>Fluoreto</td><td style="text-align: right;">0,12</td></tr>
+                                    <tr><td>Sódio</td><td style="text-align: right;">3,10</td></tr>
+                                </tbody>
+                            </table>
+
+                            <div style="border: 1px solid #1a1a1a; padding: 4px; font-size: 0.62rem; margin-bottom: 0.8rem; line-height: 1.2;">
+                                <strong>Características Físico-Químicas:</strong><br>
+                                Temperatura na fonte: 21,5°C<br>
+                                Radioatividade na Fonte: <span style="font-weight: bold;">14,2 Mache</span><br>
+                                pH a 25°C: 6,8
+                            </div>
+
+                            <div style="font-size: 0.55rem; text-align: center; color: #4a5568; line-height: 1.1;">
+                                Análise realizada no LAMIN / CPRM em 12/10/2023.<br>
+                                Concessão de Lavra nº 42.100/1998.<br>
+                                Indústria Brasileira.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Box -->
+                    <div class="label-details-pane" id="labelDetailsBox">
+                        <div class="badge" id="labelBadge">Classificação Frontal</div>
+                        <h4 id="labelDetailsTitle">1. Classificação "Radioativa na Fonte"</h4>
+                        <p id="labelDetailsText">Exibida geralmente em destaque no rótulo frontal. Embora a expressão assuste à primeira vista (Modelo SPIKES), ela apenas aponta um processo geológico 100% natural, onde a água subterrânea absorveu vestígios radioativos naturais das rochas. A classificação segue regras estritas de 1945 que rotulam a água sem explicar ao consumidor o que de fato significa.</p>
+                        <div class="scientific-card" id="labelSciCard" style="margin-top: 0px;">
+                            <strong>Dado da Pesquisa:</strong> Nosso estudo empírico revelou que 35% das marcas vendidas no mercado brasileiro sequer apresentam esse aviso no rótulo, omitindo dados.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>Produto Educacional FAQ Interativo</strong> – Radioatividade Natural em Água Mineral</p>
+            <p>Concepção Pedagógica: Pedagogia Histórico-Crítica (Saviani), SPIKES, Design Instrucional & Química Cidadã</p>
+            <p>© 2026 IFSC - Projeto de Divulgação Científica e Letramento para o Consumo Consciente</p>
+        </footer>
+
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // State
+        let currentProfile = 'adult';
+        const decayData = {
+            'avó': {
+                title: "O Avô: Urânio-238",
+                text: "O Urânio é o elemento primordial fixado na estrutura sólida das rochas ígneas profundas (como granito) há bilhões de anos. Ele decai muito lentamente (meia-vida de 4,5 bilhões de anos) e não é absorvido diretamente pela água em grandes quantidades. No entanto, sua presença na rocha profunda é o motor de toda a radioatividade natural que se formará depois."
+            },
+            'pai': {
+                title: "O Pai: Rádio-226 e Rádio-228",
+                text: "Quando o Urânio decai, transforma-se em Rádio. O Rádio dissolve-se com facilidade na água subterrânea, soltando-se da rocha profunda. O perigo biológico do Rádio é que, se ingerido, o corpo humano o confunde com o Cálcio por conta de sua estrutura na tabela periódica, fixando-o nos ossos e dentes por toda a vida, emitindo radiação acumulada interna (exposição crônica)."
+            },
+            'filho': {
+                title: "O Filho: Radônio-222",
+                text: "O Rádio decai e se transforma em Radônio-222. O Radônio é um gás invisível e inodoro. Se a garrafa for mantida lacrada, ele permanece na água. Contudo, ele é extremamente volátil e a maior parte escapa na forma de gás assim que abrimos a garrafa de água. Se ingerido, seu tempo de residência no estômago pode expor a parede estomacal à irradiação interna localized."
+            },
+            'netos': {
+                title: "Os Netos: Descendentes Rápidos (Polônio-218 e 214)",
+                text: "O Radônio decai rapidamente (meia-vida de apenas 3,8 dias) gerando Polônio e Chumbo radioativos. Esses descendentes têm meias-vidas de frações de minutos e emitem partículas alfa de alta energia. Se o radônio decair no interior do estômago, esses netos liberam radiação intensa diretamente sobre a sensível mucosa gástrica antes que a digestão seja concluída."
+            }
+        };
+
+        const labelHotspotData = {
+            'title': {
+                badge: "Classificação Frontal",
+                title: "1. Classificação 'Radioativa na Fonte'",
+                text: "Geralmente aparece impressa em destaque. Embora a palavra assuste, representa um fenômeno de mineralização natural, livre de poluentes industriais ou usinas nucleares. O Código de Águas de 1945 exige esse termo comercial, mas falha em explicar sua origem natural ou indicar os parâmetros reais de segurança para o consumo.",
+                research: "A RSL revelou que o termo assusta 80% dos consumidores desavisados, criando resistência, enquanto a falta de contextualização impede o consumo consciente."
+            },
+            'mache': {
+                badge: "Medição Anacrônica",
+                title: "2. Escala Mache (14,2 Mache)",
+                text: "Unidade de 1945 obsoleta e rejeitada pela ciência internacional moderna, que prefere o Becquerel (Bq/L). O Mache mede apenas o gás radônio que escapa da fonte. A conversão de 14,2 Mache para a escala atual equivale a 191,1 Bq/L de gás Radônio. A persistência desta unidade nos rótulos oculta as frações de rádio e urânio perigosas que de fato ingerimos.",
+                research: "Nosso estudo empírico com 31 marcas revelou que, das marcas que declaram radioatividade, 85% usam apenas a escala Mache para dificultar a comparação científica."
+            },
+            'chem': {
+                badge: "Química dos Íons",
+                title: "3. Tabela de Composição Química",
+                text: "Onde o verdadeiro perigo reside. Procure a menção a Rádio-226 ou Rádio-228 dissolvido. Se houver valores, a água retém radioatividade no esqueleto. Evite o consumo crônico repetido da mesma marca, pois o corpo confunde o Rádio com o Cálcio e o aloja ativamente no esqueleto, acumulando radiação.",
+                research: "A OMS recomenda o limite de até 0,5 Bq/L para a ingestão de Rádio-226 e Rádio-228, mas os rótulos brasileiros não informam o valor na unidade Bq/L."
+            },
+            'date': {
+                badge: "Rótulo Estático",
+                title: "4. Data da Análise (12/10/2023)",
+                text: "As análises nos rótulos são estáticas e baseadas em concessões históricas (muitas vezes atualizadas somente a cada 3 anos). No entanto, estudos (Oliveira, 1998) comprovam que a radioatividade natural das águas subterrâneas varia sazonalmente com os regimes de chuva. O valor no rótulo pode não corresponder ao lote que você está bebendo hoje.",
+                research: "Pesquisas apontam que em épocas de estiagem prolongada (seca), a concentração de radônio e rádio pode duplicar em comparação com períodos chuvosos."
+            }
+        };
+
+        // Tab Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('themeBtn');
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                themeBtn.innerHTML = "<span>🌙</span> Modo Escuro";
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeBtn.innerHTML = "<span>☀️</span> Modo Claro";
+            }
+        }
+
+        // FAQ accordion toggle
+        function toggleFaq(headerElement) {
+            const item = headerElement.parentElement;
+            const isOpen = item.classList.contains('open');
+            
+            // Close other items
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('open');
+            });
+            
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Decay Chain interaction
+        function selectDecayNode(nodeKey) {
+            document.querySelectorAll('.decay-node').forEach(node => {
+                node.classList.remove('active');
+            });
+            
+            const selectedNode = document.querySelector(`.decay-node[data-node="${nodeKey}"]`);
+            if (selectedNode) selectedNode.classList.add('active');
+            
+            const data = decayData[nodeKey];
+            document.getElementById('decayDetailsTitle').innerText = data.title;
+            document.getElementById('decayDetailsText').innerText = data.text;
+        }
+
+        // Hotspot selection
+        function selectHotspot(hotspotKey, el) {
+            document.querySelectorAll('.hotspot').forEach(hs => {
+                hs.classList.remove('active');
+            });
+            el.classList.add('active');
+            
+            const data = labelHotspotData[hotspotKey];
+            document.getElementById('labelBadge').innerText = data.badge;
+            document.getElementById('labelDetailsTitle').innerText = data.title;
+            document.getElementById('labelDetailsText').innerText = data.text;
+            
+            document.getElementById('labelSciCard').innerHTML = `<strong>Dado da Pesquisa:</strong> ${data.research}`;
+        }
+
+        // Profile switcher for simulator
+        function setProfile(profile) {
+            currentProfile = profile;
+            document.getElementById('btnAdult').classList.toggle('active', profile === 'adult');
+            document.getElementById('btnBaby').classList.toggle('active', profile === 'baby');
+            calculateRisk();
+        }
+
+        // Preset brands load
+        function loadPresetBrand() {
+            const select = document.getElementById('brandSelect');
+            const val = select.value;
+            const inputMache = document.getElementById('inputMache');
+            
+            if (val === 'safe') {
+                inputMache.value = 2.01;
+            } else if (val === 'low') {
+                inputMache.value = 6.38;
+            } else if (val === 'med') {
+                inputMache.value = 10.18;
+            } else if (val === 'high') {
+                inputMache.value = 34.70;
+            }
+            calculateRisk();
+        }
+
+        // Risk calculations
+        function calculateRisk() {
+            const macheVal = parseFloat(document.getElementById('inputMache').value) || 0;
+            const volumeVal = parseFloat(document.getElementById('inputVolume').value) || 0;
+            
+            // Conversion: 1 Mache = 13.46 Bq/L
+            const bqVal = macheVal * 13.46;
+            document.getElementById('valBq').innerText = `${bqVal.toFixed(1)} Bq/L`;
+            
+            // Classification 1945
+            let classification = "Não Radioativa";
+            if (macheVal >= 2 && macheVal < 10) {
+                classification = "Fracamente Rad.";
+            } else if (macheVal >= 10 && macheVal <= 50) {
+                classification = "Radioativa";
+            } else if (macheVal > 50) {
+                classification = "Fortemente Rad.";
+            }
+            document.getElementById('valClass').innerText = classification;
+
+            // Box borders styling based on classification
+            const bqBox = document.getElementById('metricBqBox');
+            const classBox = document.getElementById('metricClassBox');
+            
+            bqBox.classList.remove('danger-outline', 'success-outline');
+            classBox.classList.remove('danger-outline', 'success-outline');
+            
+            if (macheVal >= 10) {
+                bqBox.classList.add('danger-outline');
+                classBox.classList.add('danger-outline');
+            } else if (macheVal < 2) {
+                bqBox.classList.add('success-outline');
+                classBox.classList.add('success-outline');
+            }
+
+            // Status Alert and Explanation logic
+            const statusAlert = document.getElementById('statusAlert');
+            const alertTitle = document.getElementById('alertTitle');
+            const alertDescription = document.getElementById('alertDescription');
+            const alertText = document.getElementById('alertExplanationText');
+
+            statusAlert.className = 'status-alert'; // reset
+
+            if (currentProfile === 'baby') {
+                if (macheVal >= 2) {
+                    statusAlert.classList.add('alert-danger');
+                    alertTitle.innerText = "⚠️ RECOMENDAÇÃO: EVITAR PARA BEBÊS";
+                    alertDescription.innerText = `Água classificada como ${classification} (${bqVal.toFixed(1)} Bq/L) NÃO é recomendada para o consumo infantil regular ou preparo de mamadeiras.`;
+                    alertText.innerText = "A EFSA e a OMS alertam contra o uso constante de águas com radioatividade natural para lactentes. Crianças pequenas são até 7 vezes mais sensíveis que adultos. Como seus esqueletos estão em rápido crescimento, eles fixam o rádio (que o organismo confunde com o cálcio) no esqueleto com avidez, acumulando radiação óssea crônica.";
+                } else {
+                    statusAlert.classList.add('alert-warning');
+                    alertTitle.innerText = "Atenção: Consumo Infantil sob Moderação";
+                    alertDescription.innerText = `Água classificada como Não Radioativa (${bqVal.toFixed(1)} Bq/L). Embora seja considerada segura, para o uso diário em recém-nascidos, dê preferência a águas de abastecimento público filtradas.`;
+                    alertText.innerText = "Bebês têm massa corporal reduzida e tecidos celulares em rápida divisão. Mesmo abaixo de 2 Mache, o rodízio e uso alternado com água tratada da torneira (que segue padrões nacionais rígidos de radioproteção) é a melhor prática preventiva.";
+                }
+            } else {
+                // Adult Profile
+                if (macheVal >= 10 && volumeVal >= 1.5) {
+                    statusAlert.classList.add('alert-warning');
+                    alertTitle.innerText = "Recomendação: Pratique a Alternância";
+                    alertDescription.innerText = `Você consome ${volumeVal} L/dia de água classificada como ${classification}. O uso diário crônico de águas com níveis elevados pode causar bioacumulação de elementos radioativos.`;
+                    alertText.innerText = "O Rádio ingerido se fixa na estrutura óssea do esqueleto. Ao mesmo tempo, o Radônio ingerido pode decair em minutos no estômago, expondo as paredes gástricas a irradiações localizadas. Para evitar a exposição crônica cumulativa a longo prazo, pratique o Consumo Consciente: varie as marcas de água mineral e intercale com água filtrada no seu cotidiano.";
+                } else if (macheVal >= 30) {
+                    statusAlert.classList.add('alert-danger');
+                    alertTitle.innerText = "⚠️ Alerta de Dose Elevada";
+                    alertDescription.innerText = `Água com radioatividade alta (${bqVal.toFixed(1)} Bq/L). Recomendado uso moderado, evitando consumo contínuo e exclusivo por longos períodos.`;
+                    alertText.innerText = "O teor desta fonte atinge níveis significativos na escala de radioproteção. O risco crônico de câncer ósseo ou estomacal aumenta com a exposição de décadas a essa mesma fonte. Substitua ou intercale com outras marcas para diluir a absorção de rádio.";
+                } else {
+                    statusAlert.classList.add('alert-normal');
+                    alertTitle.innerText = "Exposição Segura e Adequada";
+                    alertDescription.innerText = `Parâmetros normais para adultos. O volume diário de ${volumeVal} L de água classificada como ${classification} apresenta dosimetria baixa e segura para o organismo.`;
+                    alertText.innerText = "O corpo humano adulto excreta com facilidade os vestígios dos radionuclídeos e o gás radônio é rapidamente expirado pelos pulmões. A exposição aqui é insignificante, comparável à radiação natural que já recebemos do sol ou de alimentos como a banana.";
+                }
+            }
+        }
+
+        // Initialize simulator calculations
+        calculateRisk();
+    </script>
+</body>
+</html>
